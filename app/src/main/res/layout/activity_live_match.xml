@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:background="@color/surface_dark"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/text_primary"
+            android:contentDescription="Back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="8dp">
+            <TextView
+                android:id="@+id/tv_match_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="vs Opponent"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:fontFamily="@font/bebas_neue"
+                android:letterSpacing="0.05" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tv_player_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Player"
+                    android:textColor="@color/accent_orange"
+                    android:textSize="12sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text=" · "
+                    android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tv_match_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Today"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Chronometer
+            android:id="@+id/chronometer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/green_success"
+            android:textSize="16sp"
+            android:fontFamily="monospace"
+            android:layout_marginEnd="8dp" />
+
+    </LinearLayout>
+
+    <!-- Live Stats Strip -->
+    <LinearLayout
+        android:id="@+id/stats_strip"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/surface_card"
+        android:paddingVertical="10dp"
+        app:layout_constraintTop_toBottomOf="@id/top_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tv_total_points"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0" android:textSize="26sp" android:textColor="@color/gold"
+                android:fontFamily="@font/bebas_neue" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="POINTS" android:textSize="10sp" android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tv_raid_count"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0/0" android:textSize="20sp" android:textColor="@color/green_success"
+                android:fontFamily="@font/bebas_neue" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="RAIDS" android:textSize="10sp" android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tv_raid_success"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0%" android:textSize="20sp" android:textColor="@color/accent_orange"
+                android:fontFamily="@font/bebas_neue" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="RAID %" android:textSize="10sp" android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tv_tackle_count"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0/0" android:textSize="20sp" android:textColor="@color/blue_tackle"
+                android:fontFamily="@font/bebas_neue" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="TACKLES" android:textSize="10sp" android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tv_tackle_success"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0%" android:textSize="20sp" android:textColor="@color/blue_tackle"
+                android:fontFamily="@font/bebas_neue" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="TACKLE %" android:textSize="10sp" android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Court View -->
+    <com.kabaddi.arena.ui.match.KabaddiCourtView
+        android:id="@+id/court_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/stats_strip"
+        app:layout_constraintBottom_toTopOf="@id/raid_section_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_weight="3" />
+
+    <!-- Raid Label -->
+    <TextView
+        android:id="@+id/raid_section_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="⚡ RAID ACTIONS"
+        android:textColor="@color/green_success"
+        android:textSize="11sp"
+        android:letterSpacing="0.15"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/court_view"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/raid_buttons_row1" />
+
+    <!-- Raid Buttons Row 1 -->
+    <LinearLayout
+        android:id="@+id/raid_buttons_row1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/raid_section_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/raid_buttons_row2">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_touch_point"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="TOUCH\nPOINT" android:textSize="11sp"
+            android:backgroundTint="@color/green_success"
+            android:textColor="@color/bg_primary" app:cornerRadius="10dp"
+            android:layout_marginEnd="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_bonus_point"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="BONUS\nPOINT" android:textSize="11sp"
+            android:backgroundTint="@color/accent_orange"
+            android:textColor="@color/bg_primary" app:cornerRadius="10dp"
+            android:layout_marginHorizontal="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_super_raid"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="SUPER\nRAID ⭐" android:textSize="11sp"
+            android:backgroundTint="@color/gold"
+            android:textColor="@color/bg_primary" app:cornerRadius="10dp"
+            android:layout_marginStart="4dp" />
+
+    </LinearLayout>
+
+    <!-- Raid Buttons Row 2 -->
+    <LinearLayout
+        android:id="@+id/raid_buttons_row2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="6dp"
+        app:layout_constraintTop_toBottomOf="@id/raid_buttons_row1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tackle_section_label">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_do_or_die"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="DO OR\nDIE 🔥" android:textSize="11sp"
+            android:backgroundTint="@color/purple_super"
+            android:textColor="@color/text_primary" app:cornerRadius="10dp"
+            android:layout_marginEnd="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_empty_raid"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="EMPTY\nRAID" android:textSize="11sp"
+            android:backgroundTint="@color/surface_card"
+            android:textColor="@color/text_secondary" app:cornerRadius="10dp"
+            android:layout_marginHorizontal="4dp"
+            app:strokeColor="@color/divider" app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_caught"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="CAUGHT\n❌" android:textSize="11sp"
+            android:backgroundTint="@color/red_dark"
+            android:textColor="@color/text_primary" app:cornerRadius="10dp"
+            android:layout_marginStart="4dp" />
+
+    </LinearLayout>
+
+    <!-- Tackle Label -->
+    <TextView
+        android:id="@+id/tackle_section_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="🛡 TACKLE ACTIONS"
+        android:textColor="@color/blue_tackle"
+        android:textSize="11sp"
+        android:letterSpacing="0.15"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/raid_buttons_row2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tackle_buttons_row" />
+
+    <!-- Tackle Buttons -->
+    <LinearLayout
+        android:id="@+id/tackle_buttons_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tackle_section_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_action_row">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_tackle"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="TACKLE 🛡" android:textSize="13sp"
+            android:backgroundTint="@color/blue_tackle"
+            android:textColor="@color/bg_primary" app:cornerRadius="10dp"
+            android:layout_marginEnd="6dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_super_tackle"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="SUPER TACKLE ⭐" android:textSize="12sp"
+            android:backgroundTint="@color/purple_super"
+            android:textColor="@color/text_primary" app:cornerRadius="10dp"
+            android:layout_marginStart="6dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Action Row: Undo + Event Log + End -->
+    <LinearLayout
+        android:id="@+id/bottom_action_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:background="@color/surface_dark"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tackle_buttons_row">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_undo"
+            android:layout_width="wrap_content" android:layout_height="48dp"
+            android:text="↩ UNDO"
+            android:backgroundTint="@color/surface_card"
+            android:textColor="@color/text_primary"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/divider" app:strokeWidth="1dp"
+            android:layout_marginEnd="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_event_log"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_end_match"
+            android:layout_width="wrap_content" android:layout_height="48dp"
+            android:text="END 🏁"
+            android:backgroundTint="@color/red_dark"
+            android:textColor="@color/text_primary"
+            app:cornerRadius="10dp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="KABADDI ARENA"
+                    android:fontFamily="@font/bebas_neue"
+                    android:textSize="28sp"
+                    android:textColor="@color/text_primary"
+                    android:letterSpacing="0.1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Performance Scout"
+                    android:textSize="13sp"
+                    android:textColor="@color/accent_orange" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_kabaddi_logo"
+                android:contentDescription="logo" />
+        </LinearLayout>
+
+        <!-- Stats Overview Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CAREER OVERVIEW"
+                    android:textColor="@color/accent_orange"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.15"
+                    android:layout_marginBottom="16dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tv_total_matches" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textSize="28sp" android:textColor="@color/text_primary"
+                            android:fontFamily="@font/bebas_neue" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Matches" android:textSize="11sp" android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <View android:layout_width="1dp" android:layout_height="40dp" android:background="@color/divider" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tv_avg_points" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0.0"
+                            android:textSize="28sp" android:textColor="@color/green_success"
+                            android:fontFamily="@font/bebas_neue" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Avg Points" android:textSize="11sp" android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <View android:layout_width="1dp" android:layout_height="40dp" android:background="@color/divider" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tv_raid_success" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0%"
+                            android:textSize="28sp" android:textColor="@color/accent_orange"
+                            android:fontFamily="@font/bebas_neue" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Raid %" android:textSize="11sp" android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <View android:layout_width="1dp" android:layout_height="40dp" android:background="@color/divider" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:id="@+id/tv_best_score" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textSize="28sp" android:textColor="@color/gold"
+                            android:fontFamily="@font/bebas_neue" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Best Score" android:textSize="11sp" android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Resume In-Progress Match -->
+        <TextView
+            android:id="@+id/tv_resume_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏸ MATCH IN PROGRESS"
+            android:textColor="@color/gold"
+            android:textSize="12sp"
+            android:letterSpacing="0.1"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_resume_match"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="RESUME MATCH"
+            android:textColor="@color/bg_primary"
+            android:backgroundTint="@color/gold"
+            android:textSize="16sp"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <!-- New Match Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_new_match"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="⚡  START NEW MATCH"
+            android:textColor="@color/bg_primary"
+            android:backgroundTint="@color/accent_orange"
+            android:textSize="18sp"
+            android:fontFamily="@font/bebas_neue"
+            android:letterSpacing="0.1"
+            app:cornerRadius="16dp" />
+
+    </LinearLayout>
+</ScrollView>

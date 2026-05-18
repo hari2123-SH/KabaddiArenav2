@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <!-- Orange circle background -->
+    <path android:fillColor="#F78166"
+        android:pathData="M48,4C23.7,4 4,23.7 4,48s19.7,44 44,44 44,-19.7 44,-44S72.3,4 48,4z"/>
+    <!-- Kabaddi player silhouette: head -->
+    <path android:fillColor="#0D1117"
+        android:pathData="M48,18 a7,7 0 1,0 0.01,0z"/>
+    <!-- Body -->
+    <path android:fillColor="#0D1117"
+        android:pathData="M38,32 Q48,28 58,32 L60,50 Q54,48 48,50 Q42,48 36,50 Z"/>
+    <!-- Left leg bent (raiding stance) -->
+    <path android:fillColor="#0D1117"
+        android:pathData="M36,50 L28,62 L32,64 L40,54 Z"/>
+    <!-- Right leg extended -->
+    <path android:fillColor="#0D1117"
+        android:pathData="M60,50 L68,58 L64,62 L56,54 Z"/>
+    <!-- Left arm reaching out -->
+    <path android:fillColor="#0D1117"
+        android:pathData="M38,36 L22,44 L24,48 L40,42 Z"/>
+    <!-- Right arm -->
+    <path android:fillColor="#0D1117"
+        android:pathData="M58,36 L72,30 L74,34 L60,40 Z"/>
+</vector>

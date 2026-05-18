@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kabaddi Arena</string>
+    <string name="home">Home</string>
+    <string name="history">History</string>
+    <string name="new_match">New Match</string>
+    <string name="live_match">Live Match</string>
+    <string name="stats">Stats</string>
+    <string name="performance_card">Performance Card</string>
+    <string name="share">Share</string>
+    <string name="undo">Undo</string>
+    <string name="end_match">End Match</string>
+    <string name="touch_point">Touch Point</string>
+    <string name="super_raid">Super Raid</string>
+    <string name="empty_raid">Empty Raid</string>
+    <string name="tackle">Tackle</string>
+    <string name="super_tackle">Super Tackle</string>
+    <string name="caught">Caught</string>
+</resources>

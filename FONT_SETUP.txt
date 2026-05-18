@@ -1,0 +1,21 @@
+FONT SETUP INSTRUCTIONS
+=======================
+
+This project uses "Bebas Neue" font for the sporty display text.
+
+Steps to add the font:
+1. Open Android Studio
+2. Right-click on res/font folder → New → More Resource Types → Font
+   OR download from Google Fonts: https://fonts.google.com/specimen/Bebas+Neue
+3. Download BebasNeue-Regular.ttf
+4. Place it in app/src/main/res/font/bebas_neue_regular.ttf
+
+ALTERNATIVE (using Android Studio's font downloader):
+1. Open any layout XML
+2. Click on android:fontFamily attribute
+3. Click "More fonts..."
+4. Search "Bebas Neue"
+5. Select "Add font to project"
+
+If you skip this step, the app will still work but will use the
+default system font (sans-serif) instead of Bebas Neue.
